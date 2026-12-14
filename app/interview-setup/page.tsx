@@ -3,14 +3,12 @@
 import AuthWrapper from "@/components/AuthWrapper/AuthWrapper";
 import InputFieldCommon from "@/ui/CommonInput/CommonInput";
 import CustomSelect from "@/ui/CustomSelect/CustomSelect";
-import { Box, Button, Grid, MenuItem, Typography } from "@mui/material";
-import Link from "next/link";
-import React from "react";
+import { Box, Grid, Typography, MenuItem, Button } from "@mui/material";
 
-const Login = () => {
+const InterviewSetup = () => {
   return (
     <AuthWrapper>
-      <Box className="contentBox">
+      <Box component="form" className="contentBox">
         <Grid container spacing={{ md: 3, xs: 2 }}>
           <Grid size={{ xs: 12 }}>
             <Typography variant="body1" className="labelTxt">
@@ -45,9 +43,7 @@ const Login = () => {
             <InputFieldCommon placeholder="Enter Email" />
           </Grid>
           <Grid size={{ xs: 12 }}>
-            <Button LinkComponent={Link} href="/interview-room">
-              Start Interview
-            </Button>
+            <Button type="submit">Start Interview</Button>
           </Grid>
         </Grid>
       </Box>
@@ -55,4 +51,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default InterviewSetup;

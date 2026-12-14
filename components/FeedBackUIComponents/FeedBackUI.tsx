@@ -1,5 +1,6 @@
 "use client";
 
+import { ROUTES } from "@/constants/routes";
 import { FeedBackUIStyled } from "@/styles/StyledComponents/FeedBackUIStyled";
 import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
@@ -50,7 +51,7 @@ const FeedBackUI = () => {
         <Box component="footer" className="feedbackActions">
           <Button
             LinkComponent={Link}
-            href="/login"
+            href={ROUTES.interview_setup}
             className="startAgainButton"
             endIcon={<ArrowForwardRoundedIcon className="startAgainIcon" />}
           >
