@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { poppins } from "@/mui-theme/fonts";
-import "@/styles/global.css";
+import "@/styles/global.scss";
 import AppProviders from "./providers";
 
 export const metadata: Metadata = {
