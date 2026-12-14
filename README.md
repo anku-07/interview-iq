@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Interview IQ
 
 ## Local development
@@ -35,3 +36,6 @@ yarn lint
 yarn typecheck
 yarn build
 ```
+=======
+# interview-iq
+>>>>>>> 30a7c1c7501a8575a68543ac8095b82f8782e138
