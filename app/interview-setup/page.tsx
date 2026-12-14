@@ -1,14 +1,24 @@
 "use client";
 
 import AuthWrapper from "@/components/AuthWrapper/AuthWrapper";
+import { ROUTES } from "@/constants/routes";
 import InputFieldCommon from "@/ui/CommonInput/CommonInput";
 import CustomSelect from "@/ui/CustomSelect/CustomSelect";
-import { Box, Grid, Typography, MenuItem, Button } from "@mui/material";
+import { Grid, Typography, MenuItem, Button } from "@mui/material";
+import { useRouter } from "next/navigation";
+import type { SubmitEvent } from "react";
 
 const InterviewSetup = () => {
+  const router = useRouter();
+
+  const handleStartInterview = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    router.push(ROUTES.interview_room);
+  };
+
   return (
     <AuthWrapper>
-      <Box component="form" className="contentBox">
+      <form onSubmit={handleStartInterview} className="contentBox">
         <Grid container spacing={{ md: 3, xs: 2 }}>
           <Grid size={{ xs: 12 }}>
             <Typography variant="body1" className="labelTxt">
@@ -46,7 +56,7 @@ const InterviewSetup = () => {
             <Button type="submit">Start Interview</Button>
           </Grid>
         </Grid>
-      </Box>
+      </form>
     </AuthWrapper>
   );
 };
