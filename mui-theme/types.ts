@@ -17,6 +17,7 @@ declare module '@mui/material/styles' {
       tocBackground: string;
       tocHighlight: string;
       tocDivider: string;
+        bgColor?:string;
     };
   }
   interface PaletteOptions {
@@ -35,6 +36,7 @@ declare module '@mui/material/styles' {
       tocBackground?: string;
       tocHighlight?: string;
       tocDivider?: string;
+      bgColor?:string;
     };
   }
 }
