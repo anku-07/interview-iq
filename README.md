@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interview IQ
 
-## Getting Started
+## Local development
 
-First, run the development server:
+Use Node.js 24 and Yarn Classic (1.22.22).
 
 ```bash
-npm run dev
-# or
+yarn install --frozen-lockfile
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The home route currently shows the Next.js starter page.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | Purpose |
+| --- | --- |
+| `app/` | App Router pages, root layout, and shared providers |
+| `mui-theme/` | MUI palette, component styles, and self-hosted Poppins fonts |
+| `ui/` | Reusable UI primitives such as `CommonInput` |
+| `api/` | Shared Axios client and a place for endpoint definitions and request functions |
+| `styles/` | Global CSS imported by the root layout |
+| `typescript/` | Shared types and interfaces |
+| `json/lottie/` | Animation data imported by the application as needed |
+| `public/` | Assets served directly by Next.js |
 
-## Learn More
+## API configuration
 
-To learn more about Next.js, take a look at the following resources:
+To use a separate backend, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_BASE_URL` to the backend's public URL. Next.js includes this value in the browser bundle at build time. Keep credentials in server-only environment variables. With the value unset, browser requests with a leading `/` use the current origin. Add endpoint paths and request functions when the backend contract is available.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+yarn lint
+yarn typecheck
+yarn build
+```
