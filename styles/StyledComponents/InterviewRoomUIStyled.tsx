@@ -161,6 +161,14 @@ export const InterviewRoomUIStyled = styled(Box)`
     .cameraVideoBox {
       background: radial-gradient(ellipse at 50% 42%, var(--room-surface), ${darken(darkColors.background, 0.25)} 68%);
 
+      .liveCameraVideo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
       .cameraPlaceholder {
         align-items: center;
         gap: 12px;
@@ -192,6 +200,7 @@ export const InterviewRoomUIStyled = styled(Box)`
 
     .participantLabel {
       position: absolute;
+      z-index: 1;
       bottom: 14px;
       left: 14px;
       padding: 5px 10px;

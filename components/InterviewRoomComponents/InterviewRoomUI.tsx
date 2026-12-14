@@ -10,7 +10,6 @@ import VideoOffIcon from "@/ui/Icons/VideoOffIcon";
 import VideoOnIcon from "@/ui/Icons/VideoOnIcon";
 import { Box, Grid, IconButton, Stack, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
 
 const InterviewRoomUI = () => {
   const router = useRouter();
@@ -85,9 +84,7 @@ const InterviewRoomUI = () => {
                   playsInline
                   muted
                   className="liveCameraVideo"
-                  style={{
-                    visibility: isVideoOn ? "visible" : "hidden",
-                  }}
+                  hidden={!isVideoOn}
                 />
 
                 {!isVideoOn && (
@@ -97,7 +94,7 @@ const InterviewRoomUI = () => {
                     </Box>
 
                     <Typography className="cameraPlaceholderText">
-                      {isLoading ? "Connecting camera..." : "Camera is off"}
+                      {error ?? (isLoading ? "Connecting camera..." : "Camera is off")}
                     </Typography>
                   </Stack>
                 )}
