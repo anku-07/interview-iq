@@ -121,8 +121,17 @@ export const InterviewRoomUIStyled = styled(Box)`
 
     .aiVideoBox {
       background:
-        radial-gradient(circle at 1px 1px, ${alpha(darkColors.textPrimary, 0.15)} 1px, transparent 1px) 0 0 / 22px 22px,
-        radial-gradient(ellipse at 50% 38%, ${alpha(darkColors.primary, 0.34)}, transparent 68%),
+        radial-gradient(
+            circle at 1px 1px,
+            ${alpha(darkColors.textPrimary, 0.15)} 1px,
+            transparent 1px
+          )
+          0 0 / 22px 22px,
+        radial-gradient(
+          ellipse at 50% 38%,
+          ${alpha(darkColors.primary, 0.34)},
+          transparent 68%
+        ),
         ${darken(darkColors.background, 0.25)};
 
       .interviewerAvatar {
@@ -133,7 +142,11 @@ export const InterviewRoomUIStyled = styled(Box)`
         place-items: center;
         border: 1px solid ${alpha(darkColors.textPrimary, 0.42)};
         border-radius: 30%;
-        background: linear-gradient(145deg, ${darken(darkColors.primary, 0.25)}, ${darken(darkColors.secondary, 0.32)});
+        background: linear-gradient(
+          145deg,
+          ${darken(darkColors.primary, 0.25)},
+          ${darken(darkColors.secondary, 0.32)}
+        );
         box-shadow: 0 14px 44px ${alpha(darkColors.background, 0.5)};
 
         &::before,
@@ -159,14 +172,19 @@ export const InterviewRoomUIStyled = styled(Box)`
     }
 
     .cameraVideoBox {
-      background: radial-gradient(ellipse at 50% 42%, var(--room-surface), ${darken(darkColors.background, 0.25)} 68%);
+      background: radial-gradient(
+        ellipse at 50% 42%,
+        var(--room-surface),
+        ${darken(darkColors.background, 0.25)} 68%
+      );
 
       .liveCameraVideo {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
+        object-position: center;
       }
 
       .cameraPlaceholder {
