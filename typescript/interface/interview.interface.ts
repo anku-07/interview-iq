@@ -4,3 +4,7 @@ export interface IInterviewSetupRequest {
   duration: number;
   resume: File;
 }
+
+export interface IInterviewSetupResponse {
+  message: string;
+}

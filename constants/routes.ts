@@ -1,4 +1,5 @@
 export const INTERVIEW_SESSION_COOKIE = "interview_session";
+export const INTERVIEW_ID_COOKIE = "interview_id";
 
 export const ROUTES = {
   home: "/",
