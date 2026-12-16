@@ -1,4 +1,5 @@
 import {
+  IInterviewDetailsResponse,
   IInterviewSetupRequest,
   IInterviewSetupResponse,
 } from "@/typescript/interface/interview.interface";
@@ -18,6 +19,30 @@ export const interviewSetup = async (data: IInterviewSetupRequest) => {
       endPoint.interview.setup,
       formData,
     );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const verifyInterviewSession = async (interviewId: string) => {
+  try {
+    const response = await axiosInstance.post(
+      endPoint.interview.verify(interviewId),
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getInterviewDetails = async (interviewId: string) => {
+  try {
+    const response = await axiosInstance.get<IInterviewDetailsResponse>(
+      endPoint.interview.details(interviewId),
+    );
+
     return response.data;
   } catch (error) {
     throw error;

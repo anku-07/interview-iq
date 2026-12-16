@@ -13,7 +13,9 @@ export const InterviewRoomUIStyled = styled(Box)`
   background: ${darken(darkColors.background, 0.35)};
   color: ${darkColors.textPrimary};
   color-scheme: dark;
+`;
 
+export const InterviewRoomContentStyled = styled(Box)`
   .roomFrame {
     display: flex;
     flex-direction: column;

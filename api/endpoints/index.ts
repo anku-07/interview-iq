@@ -1,8 +1,8 @@
 export const endPoint = {
   interview: {
     setup: "/interviews/setup",
-    details: "/interviews/details",
-    verify: "/interviews/verify",
-    start: "/interviews/start",
+    details: (interviewId: string) => `/interviews/${interviewId}`,
+    verify: (interviewId: string) => `/interviews/${interviewId}/verify`,
+    start: (interviewId: string) => `/interviews/${interviewId}/start`,
   },
 } as const;
