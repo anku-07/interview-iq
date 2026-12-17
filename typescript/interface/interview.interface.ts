@@ -33,3 +33,16 @@ export interface IInterviewDetailsResponse {
   data: IInterviewDetails;
 }
 
+export interface IInterviewStartData {
+  interview_id: string;
+  status: string;
+  duration: number;
+  started_at: string;
+  ends_at: string;
+  server_time: string;
+}
+export interface IInterviewStartResponse {
+  success: boolean;
+  message: string;
+  data: IInterviewStartData;
+}

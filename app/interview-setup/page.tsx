@@ -14,7 +14,7 @@ import toast from "react-hot-toast";
 const InterviewSetup = () => {
   const router = useRouter();
 
-  const { mutate, isPending, isError, data, isSuccess } = useInterviewSetup();
+  const { mutate, isPending } = useInterviewSetup();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -39,7 +39,7 @@ const InterviewSetup = () => {
       {
         onSuccess: (response) => {
           toast.success(response.message || "Interview session created");
-          router.push(ROUTES.interview_room);
+          router.push(ROUTES.interview_lobby);
         },
         onError: () => {
           toast.error("Failed to create interview session");

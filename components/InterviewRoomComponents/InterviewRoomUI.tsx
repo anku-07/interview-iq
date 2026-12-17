@@ -54,6 +54,20 @@ const InterviewRoomUI = ({ interviewId }: IInterviewRoomUIProps) => {
     }
   }, [isInvalidSession, router]);
 
+  useEffect(() => {
+    if (!interviewDetails?.data) return;
+
+    const status = interviewDetails.data.status;
+
+    if (status === "pending") {
+      router.replace(ROUTES.interview_lobby);
+    }
+
+    if (status === "completed") {
+      router.replace(ROUTES.feedback);
+    }
+  }, [interviewDetails, router]);
+
   // Verify loading state
   if (isVerifyPending || isInvalidSession) {
     return (
@@ -123,6 +137,10 @@ const InterviewRoomUI = ({ interviewId }: IInterviewRoomUIProps) => {
         <Button onClick={() => refetchDetails()}>Try Again</Button>
       </Stack>
     );
+  }
+
+  if (interviewDetails.data.status !== "in_progress") {
+    return null;
   }
 
   return (
