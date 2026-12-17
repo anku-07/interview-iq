@@ -46,12 +46,33 @@ const InterviewLobbyUI = ({ interviewId }: IInterviewLobbyProps) => {
   const isInvalidSession =
     isUnauthorized || verifyData?.data?.is_valid === false;
 
+  const interviewStatus = interviewDetails?.data?.status;
+
   // Redirect invalid session
   useEffect(() => {
     if (isInvalidSession) {
       router.replace(ROUTES.interview_setup);
     }
   }, [isInvalidSession, router]);
+
+  // Redirect based on interview status
+  useEffect(() => {
+    if (!isSessionValid || isInvalidSession || isDetailsError) return;
+
+    if (interviewStatus === "in_progress") {
+      router.replace(ROUTES.interview_room);
+    }
+
+    if (interviewStatus === "completed") {
+      router.replace(ROUTES.feedback);
+    }
+  }, [
+    interviewStatus,
+    isSessionValid,
+    isInvalidSession,
+    isDetailsError,
+    router,
+  ]);
 
   // Verify loading state
   if (isVerifyPending || isInvalidSession) {
@@ -122,6 +143,11 @@ const InterviewLobbyUI = ({ interviewId }: IInterviewLobbyProps) => {
         <Button onClick={() => refetchDetails()}>Try Again</Button>
       </Stack>
     );
+  }
+
+  // Only pending interviews can access the lobby
+  if (interviewStatus !== "pending") {
+    return null;
   }
 
   return (

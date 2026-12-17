@@ -13,9 +13,7 @@ import toast from "react-hot-toast";
 
 const InterviewSetup = () => {
   const router = useRouter();
-
   const { mutate, isPending } = useInterviewSetup();
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [interviewDuration, setInterviewDuration] = useState<number>(10);
