@@ -1,6 +1,8 @@
 import { alpha, Box, styled } from "@mui/material";
 
 export const AuthWrapperStyled = styled(Box)`
+  position: relative;
+  overflow: hidden;
   width: 100%;
   min-height: 100dvh;
   display: flex;
@@ -8,18 +10,15 @@ export const AuthWrapperStyled = styled(Box)`
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
-  background-color: ${({ theme }) =>
-    theme.palette.customColors?.bgColor ?? theme.palette.background.default};
-  background-image: ${({ theme }) => `
-    radial-gradient(circle at 15% 15%, ${alpha(theme.palette.primary.main, 0.09)} 0%, transparent 42%),
-    radial-gradient(circle at 85% 85%, ${alpha(theme.palette.secondary.main, 0.08)} 0%, transparent 42%)
-  `};
+  background-color: #07070e;
 
   @media (max-width: 599px) {
     padding: 16px 12px;
   }
 
   .contentBox {
+    position: relative;
+    z-index: 2;
     max-width: 460px;
     width: 100%;
     background-color: ${({ theme }) => theme.palette.background.paper};
@@ -44,6 +43,8 @@ export const AuthWrapperStyled = styled(Box)`
   }
 
   .authHeader {
+    position: relative;
+    z-index: 2;
     max-width: 460px;
     width: 100%;
     margin-bottom: 16px;
